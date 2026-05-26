@@ -20,8 +20,8 @@ const ContactCard = ({ id, name, phone, email, address }) => {
             <div className="card contact-card shadow-sm">
                 <div className="row g-0 align-items-center">
                     <div className="col-md-4">
-                        <div className="contact-avatar d-flex align-items-center justify-content-center rounded-start">
-                            <i className="fa-solid fa-user fa-2x"></i>
+                        <div className="d-flex align-items-center justify-content-center rounded-start">
+                            <img src={`https://i.pravatar.cc/150?img=${id}`} alt="Avatar" className="rounded-circle" />
                         </div>
                     </div>
                     <div className="col-md-8">
@@ -35,9 +35,9 @@ const ContactCard = ({ id, name, phone, email, address }) => {
                               </button>
                             </div>
                             <h5 className="card-title mb-3">{name}</h5>
-                            <p className="card-text text-secondary mb-2">{phone}</p>
-                            <p className="card-text text-secondary mb-2">{email}</p>
-                            <p className="card-text text-secondary mb-0">{address}</p>
+                            <p className="card-text text-secondary mb-2"> <i className="fa-solid fa-phone"></i> {phone}</p>
+                            <p className="card-text text-secondary mb-2"> <i className="fa-solid fa-envelope"></i> {email}</p>
+                            <p className="card-text text-secondary mb-0"> <i className="fa-solid fa-map-marker"></i> {address}</p>
                         </div>
                     </div>
                 </div>
