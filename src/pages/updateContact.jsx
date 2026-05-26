@@ -1,44 +1,23 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
 
 export const UpdateContact = () => {
+  const { store, dispatch } = useGlobalReducer();
   const { id } = useParams();
   const navigate = useNavigate();
   const userName = "MrMartinezTabata";
-  const apiBase = `https://playground.4geeks.com/contact/agendas/${userName}/contacts/${id}`;
+  const apiBase = `https://playground.4geeks.com/contact/agendas/${userName}/contacts`;
+ 
   const [formData, setFormData] = useState({
-    nombre: "",
-    telefono: "",
-    correo: "",
-    direccion: ""
+    nombre: store.contactList.find(c => c.id === parseInt(id))?.name || "",
+    telefono: store.contactList.find(c => c.id === parseInt(id))?.phone || "",
+    correo: store.contactList.find(c => c.id === parseInt(id))?.email || "",
+    direccion: store.contactList.find(c => c.id === parseInt(id))?.address || ""
   });
-  const [loading, setLoading] = useState(true);
+
+  const [loading, setLoading] = useState(!true);
   const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    if (!id) return;
-
-    fetch(`${apiBase}`)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Contacto no encontrado: ${response.status}`);
-        }
-        return response.json();
-      })
-      .then((data) => {
-        setFormData({
-          nombre: data.name || "",
-          telefono: data.phone || "",
-          correo: data.email || "",
-          direccion: data.address || ""
-        });
-      })
-      .catch((error) => {
-        console.error(error);
-        alert("No se pudo cargar el contacto.");
-      })
-      .finally(() => setLoading(false));
-  }, [apiBase, id]);
 
   const handleChange = ({ target: { name, value } }) =>
     setFormData((prev) => ({ ...prev, [name]: value }));

@@ -18,8 +18,8 @@ export const Home = () => {
 				return resp.json()
 			})
 			.then (contactsData =>{
-				console.log(contactsData)
-				setContacts (contactsData.contacts)
+				dispatch({type: "LOAD_CONTACTS", payload: {contactsData: contactsData.contacts}})
+				
 			})		
 	}
 	
@@ -31,7 +31,7 @@ export const Home = () => {
 
 	return (
 		<div className="text-start mt-5">
-			{contacts.map((item)=> {
+			{store.contactList && store.contactList.map((item)=> {
 				return (
 					<ContactCard
 						key={item.id}

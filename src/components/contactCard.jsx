@@ -27,11 +27,11 @@ const ContactCard = ({ id, name, phone, email, address }) => {
                     <div className="col-md-8">
                         <div className="card-body contact-card-body position-relative text-start">
                             <div className="card-actions">
-                              <Link to="/update-contact" state={{ id }} className="btn btn-sm btn-outline-primary">
-                                  <i class="fa-solid fa-pencil"></i>
+                              <Link to={"/update-contact/" + id} state={{ id }} className="btn btn-sm btn-outline-primary">
+                                  <i className="fa-solid fa-pencil"></i>
                               </Link>
                               <button onClick={deleteContact} className="btn btn-sm btn-outline-danger">
-                                  <i class="fa-solid fa-trash"></i>
+                                  <i className="fa-solid fa-trash"></i>
                               </button>
                             </div>
                             <h5 className="card-title mb-3">{name}</h5>

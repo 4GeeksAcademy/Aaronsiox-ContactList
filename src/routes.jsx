@@ -27,7 +27,7 @@ export const router = createBrowserRouter(
         <Route path="/single/:theId" element={ <Single />} />  {/* Dynamic route for single items */}
         <Route path="/create-contact" element={<CreateContact />} />
         <Route path="/update-contact" element={<UpdateContact />} />
-        <Route path="/update-contact/:contactId" element={<UpdateContact />} />
+        <Route path="/update-contact/:id" element={<UpdateContact />} />
       </Route>
     )
 );
