@@ -7,6 +7,7 @@ export const Home = () => {
 	const [contacts, setContacts] = useState([]);
 	const [newContact, setNewContact] = useState("");
 	
+	
 	const fetchContacts = () => {
 		fetch('https://playground.4geeks.com/contact/agendas/MrMartinezTabata/', {
 			method: "GET",
@@ -15,12 +16,25 @@ export const Home = () => {
 					}
 				})
 			.then (resp => {
+				if (!resp.ok) {
+					fetch('https://playground.4geeks.com/contact/agendas/MrMartinezTabata/', {
+						method: "POST",
+						headers: {
+							"Content-Type": "application/json"
+						},
+						body: JSON.stringify({})
+			})
+					throw new Error(`HTTP error! status: ${resp.status}`);
+				}
 				return resp.json()
 			})
 			.then (contactsData =>{
 				dispatch({type: "LOAD_CONTACTS", payload: {contactsData: contactsData.contacts}})
 				
-			})		
+			})
+			.catch  (error => {
+				console.error("Error fetching contacts:", error);
+			})
 	}
 	
   const {store, dispatch} =useGlobalReducer()
